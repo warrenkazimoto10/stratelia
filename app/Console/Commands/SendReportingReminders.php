@@ -41,10 +41,10 @@ class SendReportingReminders extends Command
         $this->info('🔔 Envoi des rappels de reporting hebdomadaire...');
         
         try {
-            // Vérifier que c'est vendredi
+            // Vérifier que c'est samedi
             $now = Carbon::now();
-            if ($now->dayOfWeek !== Carbon::FRIDAY) {
-                $this->warn('⚠️ Les rappels ne sont envoyés que le vendredi.');
+            if ($now->dayOfWeek !== Carbon::SATURDAY) {
+                $this->warn('⚠️ Les rappels ne sont envoyés que le samedi.');
                 return 0;
             }
             

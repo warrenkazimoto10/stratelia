@@ -42,7 +42,7 @@ class NotificationService
                 if ($shouldSendEmail && !empty($user->email) && ($user->email_progression_notifications ?? true)) {
                     try {
                         Mail::to($user->email)
-                            ->queue(new ProgressionUpdatedMail(
+                            ->send(new ProgressionUpdatedMail(
                                 $elementType,
                                 $element,
                                 (float) $oldValue,

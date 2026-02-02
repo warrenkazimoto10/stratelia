@@ -19,9 +19,9 @@ class Kernel extends ConsoleKernel
                 ->runInBackground() // Exécution en arrière-plan
                 ->appendOutputTo(storage_path('logs/sous-actions-deadlines.log')); // Log des exécutions
         
-        // Envoyer rappels reporting tous les vendredis à 9h00
+        // Envoyer rappels reporting tous les samedis à 9h00
         $schedule->command('reporting:send-reminders')
-                ->weeklyOn(5, '9:00') // Vendredi = 5
+                ->weeklyOn(6, '9:00') // Samedi = 6
                 ->withoutOverlapping()
                 ->appendOutputTo(storage_path('logs/reporting-reminders.log'));
         

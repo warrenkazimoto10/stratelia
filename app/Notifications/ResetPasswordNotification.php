@@ -2,14 +2,15 @@
 
 namespace App\Notifications;
 
-use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Auth\Notifications\ResetPassword as BaseResetPassword;
 use App\Mail\ResetPasswordMail;
 
-class ResetPasswordNotification extends BaseResetPassword implements ShouldQueue
+/**
+ * Notification de réinitialisation du mot de passe.
+ * Envoi synchrone (sans queue) pour que l'email parte immédiatement.
+ */
+class ResetPasswordNotification extends BaseResetPassword
 {
-    use Queueable;
 
     /**
      * Construire l'email de réinitialisation.
@@ -21,9 +22,9 @@ class ResetPasswordNotification extends BaseResetPassword implements ShouldQueue
             'email' => $notifiable->getEmailForPasswordReset(),
         ]);
 
-        return new ResetPasswordMail(
+        return (new ResetPasswordMail(
             $notifiable->name ?? '',
             $resetUrl
-        );
+        ))->to($notifiable->getEmailForPasswordReset());
     }
 }

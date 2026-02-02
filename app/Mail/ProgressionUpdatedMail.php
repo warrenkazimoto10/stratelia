@@ -6,14 +6,10 @@ use App\Models\Pilier;
 use App\Models\ObjectifStrategique;
 use App\Models\ObjectifSpecifique;
 use App\Models\User;
-use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
-use Illuminate\Queue\SerializesModels;
 
-class ProgressionUpdatedMail extends Mailable implements ShouldQueue
+class ProgressionUpdatedMail extends Mailable
 {
-    use Queueable, SerializesModels;
 
     public string $elementType;
     public mixed $element;

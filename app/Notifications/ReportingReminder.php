@@ -2,18 +2,14 @@
 
 namespace App\Notifications;
 
-use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 use App\Models\User;
 use App\Services\ReportingService;
 use App\Mail\ReportingReminderMail;
 use Carbon\Carbon;
 
-class ReportingReminder extends Notification implements ShouldQueue
+class ReportingReminder extends Notification
 {
-    use Queueable;
 
     protected $user;
     protected $pendingReportings;
@@ -50,14 +46,14 @@ class ReportingReminder extends Notification implements ShouldQueue
         $deadline = Carbon::parse($currentSemaine['semaine_end'])->endOfDay()->format('d/m/Y à H:i');
         $createUrl = url('/reportings/create');
 
-        return new ReportingReminderMail(
+        return (new ReportingReminderMail(
             $notifiable->name,
             $semaineStart,
             $semaineEnd,
             $deadline,
             $this->pendingReportings,
             $createUrl
-        );
+        ))->to($notifiable->email);
     }
 
     /**

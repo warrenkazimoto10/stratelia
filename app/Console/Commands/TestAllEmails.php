@@ -23,7 +23,7 @@ class TestAllEmails extends Command
      *
      * @var string
      */
-    protected $signature = 'test:emails {email=moustapha.camara@cieria.com} {--sync : Envoyer les emails de manière synchrone (sans queue)}';
+    protected $signature = 'test:emails {email=moustapha.camara@cieria.com}';
 
     /**
      * The console command description.
@@ -119,13 +119,6 @@ class TestAllEmails extends Command
 
             $this->info("✅ Tous les emails de test ont été envoyés avec succès !");
             $this->info("📬 Vérifiez la boîte de réception de {$email}");
-            $this->newLine();
-            if (!$this->option('sync')) {
-                $this->comment("💡 Note: Les emails sont envoyés via la queue. Assurez-vous que le worker tourne :");
-                $this->comment("   php artisan queue:work");
-            } else {
-                $this->comment("💡 Note: Les emails ont été envoyés de manière synchrone.");
-            }
 
             return 0;
 
@@ -191,11 +184,7 @@ class TestAllEmails extends Command
             $user
         );
 
-        if ($this->option('sync')) {
-            Mail::to($user->email)->send($mail);
-        } else {
-            Mail::to($user->email)->queue($mail);
-        }
+        Mail::to($user->email)->send($mail);
     }
 
     /**
@@ -273,11 +262,7 @@ class TestAllEmails extends Command
 
         $mail = new ValidationStatusMail($mode, $validation, $user);
 
-        if ($this->option('sync')) {
-            Mail::to($user->email)->send($mail);
-        } else {
-            Mail::to($user->email)->queue($mail);
-        }
+        Mail::to($user->email)->send($mail);
     }
 
     /**
