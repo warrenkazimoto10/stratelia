@@ -1,0 +1,51 @@
+# Configuration de base de données (sécurité)
+config/database.php
+
+# Logs
+*.log
+logs/
+error.log
+access.log
+
+# Fichiers temporaires
+*.tmp
+*.temp
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Cache
+cache/
+*.cache
+
+# Backup files
+*.backup
+*.bak
+*.old
+
+# Environment files
+.env
+.env.local
+.env.production
+
+# Composer (si utilisé plus tard)
+vendor/
+composer.lock
+
+# Node modules (si utilisé plus tard)
+node_modules/
+package-lock.json
+
+# Fichiers de test locaux
+test_local_*
+local_*
+
+# Fichiers de configuration personnalisés
+config_local.php
+database_local.php

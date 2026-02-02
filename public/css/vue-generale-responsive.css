@@ -1,0 +1,634 @@
+
+
+/* Responsive table improvements */
+@media (max-width: 1200px) {
+    .table-responsive {
+        font-size: 0.9em;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    .hierarchical-cell {
+        padding: 8px 6px;
+    }
+    
+    .hierarchical-cell .fw-bold {
+        font-size: 0.9em;
+    }
+    
+    .hierarchical-cell small {
+        font-size: 0.75em;
+    }
+    
+    /* Améliorer la visibilité des boutons d'action */
+    .btn {
+        font-size: 0.8em;
+        padding: 4px 8px;
+        margin: 2px;
+    }
+    
+    .btn-sm {
+        font-size: 0.75em;
+        padding: 3px 6px;
+    }
+    
+    /* Optimiser les colonnes d'action */
+    .action-column {
+        min-width: 120px;
+        white-space: nowrap;
+    }
+    
+    .action-buttons {
+        display: flex;
+        gap: 4px;
+        flex-wrap: nowrap;
+        justify-content: center;
+    }
+}
+
+/* Optimisations pour écrans moyens (800px-1100px) - PROBLÉMATIQUE IDENTIFIÉE */
+@media (min-width: 800px) and (max-width: 1100px) {
+    /* Forcer le scroll horizontal */
+    .table-responsive {
+        overflow-x: auto !important;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: auto;
+        max-width: 100%;
+        width: 100%;
+    }
+    
+    /* Améliorer la visibilité de la barre de scroll */
+    .table-responsive::-webkit-scrollbar {
+        height: 12px !important;
+        width: 12px;
+    }
+    
+    .table-responsive::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 6px;
+        border: 1px solid #ddd;
+    }
+    
+    .table-responsive::-webkit-scrollbar-thumb {
+        background: #888;
+        border-radius: 6px;
+    }
+    
+    .table-responsive::-webkit-scrollbar-thumb:hover {
+        background: #555;
+    }
+    
+    /* Optimiser la grille EXÉCUTION */
+    .execution-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 8px;
+        min-width: 200px;
+    }
+    
+    .execution-header {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 8px;
+    }
+    
+    .execution-section {
+        padding: 6px;
+        min-width: 180px;
+    }
+    
+    /* Ajuster les tailles de police */
+    .execution-label {
+        font-size: 0.75em;
+    }
+    
+    .execution-value {
+        font-size: 0.85em;
+    }
+    
+    /* Optimiser la table principale */
+    .table {
+        min-width: 1000px !important;
+        width: max-content;
+    }
+    
+    /* Réduire l'espacement des cellules */
+    .table th,
+    .table td {
+        padding: 5px 4px;
+        font-size: 0.85em;
+        white-space: nowrap;
+    }
+    
+    .hierarchical-cell {
+        padding: 6px 4px;
+    }
+    
+    /* Optimiser les colonnes pour l'accessibilité */
+    .table th:nth-child(1),
+    .table td:nth-child(1) {
+        min-width: 100px;
+        max-width: 120px;
+    }
+    
+    .table th:nth-child(2),
+    .table td:nth-child(2) {
+        min-width: 80px;
+        max-width: 100px;
+    }
+    
+    .table th:nth-child(3),
+    .table td:nth-child(3) {
+        min-width: 80px;
+        max-width: 100px;
+    }
+    
+    .table th:nth-child(4),
+    .table td:nth-child(4) {
+        min-width: 80px;
+        max-width: 100px;
+    }
+    
+    .table th:nth-child(5),
+    .table td:nth-child(5) {
+        min-width: 160px;
+        max-width: 200px;
+    }
+    
+    /* Assurer que les boutons d'action sont visibles */
+    .table th:nth-child(6),
+    .table td:nth-child(6) {
+        min-width: 120px;
+        max-width: 150px;
+    }
+    
+    /* Améliorer la visibilité des boutons */
+    .btn {
+        font-size: 0.8em;
+        padding: 5px 8px;
+        margin: 2px;
+        white-space: nowrap;
+        min-width: 60px;
+    }
+    
+    .btn-sm {
+        font-size: 0.75em;
+        padding: 4px 6px;
+        min-width: 50px;
+    }
+}
+
+/* Optimisations spécifiques pour écrans moyens (900px-1200px) */
+@media (min-width: 900px) and (max-width: 1200px) {
+    /* Forcer le scroll horizontal */
+    .table-responsive {
+        overflow-x: auto !important;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: auto;
+        max-width: 100%;
+        width: 100%;
+    }
+    
+    /* Améliorer la visibilité de la barre de scroll */
+    .table-responsive::-webkit-scrollbar {
+        height: 12px !important;
+        width: 12px;
+    }
+    
+    .table-responsive::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 6px;
+        border: 1px solid #ddd;
+    }
+    
+    .table-responsive::-webkit-scrollbar-thumb {
+        background: #888;
+        border-radius: 6px;
+    }
+    
+    .table-responsive::-webkit-scrollbar-thumb:hover {
+        background: #555;
+    }
+    
+    /* Optimiser la table */
+    .table {
+        min-width: 1100px !important;
+        margin-bottom: 0;
+    }
+    
+    /* Réduire l'espacement pour plus de contenu visible */
+    .table th,
+    .table td {
+        padding: 6px 4px;
+        font-size: 0.85em;
+    }
+    
+    /* Optimiser les colonnes critiques */
+    .table th:nth-child(1),
+    .table td:nth-child(1) {
+        min-width: 120px;
+        max-width: 140px;
+    }
+    
+    .table th:nth-child(2),
+    .table td:nth-child(2) {
+        min-width: 90px;
+        max-width: 110px;
+    }
+    
+    .table th:nth-child(3),
+    .table td:nth-child(3) {
+        min-width: 90px;
+        max-width: 110px;
+    }
+    
+    .table th:nth-child(4),
+    .table td:nth-child(4) {
+        min-width: 90px;
+        max-width: 110px;
+    }
+    
+    .table th:nth-child(5),
+    .table td:nth-child(5) {
+        min-width: 180px;
+        max-width: 220px;
+    }
+    
+    /* Colonne des boutons d'action */
+    .table th:nth-child(6),
+    .table td:nth-child(6) {
+        min-width: 140px !important;
+        max-width: 180px;
+    }
+    
+    /* Améliorer la visibilité des boutons */
+    .btn {
+        font-size: 0.8em;
+        padding: 5px 8px;
+        margin: 2px;
+        white-space: nowrap;
+        min-width: 60px;
+    }
+    
+    .btn-sm {
+        font-size: 0.75em;
+        padding: 4px 6px;
+        min-width: 50px;
+    }
+    
+    /* Grille EXÉCUTION optimisée */
+    .execution-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 6px;
+    }
+    
+    .execution-section {
+        padding: 5px;
+        min-width: 170px;
+    }
+}
+
+@media (max-width: 768px) {
+    .table-responsive {
+        font-size: 0.8em;
+        overflow-x: auto !important;
+    }
+    
+    .hierarchical-cell {
+        padding: 6px 4px;
+    }
+    
+    .hierarchical-cell .fw-bold {
+        font-size: 0.8em;
+    }
+    
+    .hierarchical-cell small {
+        font-size: 0.7em;
+    }
+    
+    .badge {
+        font-size: 0.7em;
+        padding: 2px 4px;
+    }
+    
+    .progress {
+        height: 4px !important;
+    }
+    
+    .modal-dialog {
+        margin: 0;
+        max-width: 100%;
+        height: 100%;
+    }
+    
+    .modal-content {
+        border-radius: 0;
+        height: 100%;
+    }
+    
+    /* Mobile-specific table improvements */
+    .table {
+        min-width: 800px !important;
+    }
+    
+    .table th,
+    .table td {
+        padding: 6px 4px;
+        font-size: 0.8em;
+    }
+    
+    .table thead th {
+        font-size: 0.75em;
+        padding: 8px 4px;
+    }
+    
+    /* Colonnes d'action sur mobile */
+    .table th:nth-child(6),
+    .table td:nth-child(6) {
+        min-width: 120px !important;
+    }
+    
+    /* Boutons adaptés au mobile */
+    .btn {
+        font-size: 0.7em;
+        padding: 3px 6px;
+        margin: 1px;
+        min-width: 50px;
+    }
+    
+    .btn-sm {
+        font-size: 0.65em;
+        padding: 2px 4px;
+        min-width: 40px;
+    }
+}
+
+/* Styles de base pour la responsivité des tableaux */
+.table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: #888 #f1f1f1;
+}
+
+.table-responsive::-webkit-scrollbar {
+    height: 8px;
+}
+
+.table-responsive::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+.table-responsive::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+}
+
+.table-responsive::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* Amélioration de la lisibilité des tableaux */
+.table th,
+.table td {
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.table-secondary th {
+    background-color: #e9ecef !important;
+    color: #495057 !important;
+    font-weight: 600;
+    border-bottom: 2px solid #dee2e6;
+}
+
+/* Optimisations pour très petits écrans */
+@media (max-width: 576px) {
+    .execution-section {
+        padding: 6px;
+        margin: 2px;
+    }
+    
+    .execution-item {
+        padding: 6px;
+        font-size: 0.75em;
+    }
+    
+    .execution-label {
+        min-width: 70px;
+        font-size: 0.7em;
+    }
+    
+    .execution-value {
+        font-size: 0.8em;
+    }
+    
+    /* Improve table readability on very small screens */
+    .table-responsive {
+        font-size: 0.75em;
+    }
+    
+    .hierarchical-cell {
+        padding: 4px 2px;
+    }
+    
+    .hierarchical-cell .fw-bold {
+        font-size: 0.75em;
+    }
+    
+    .hierarchical-cell small {
+        font-size: 0.65em;
+    }
+}
+
+/* NOUVEAUX STYLES POUR RÉSOUDRE LA SUPERPOSITION DE TEXTE */
+.vue-generale-hierarchical-table {
+    min-width: 1200px;
+    width: 100%;
+    table-layout: fixed;
+}
+
+.vue-generale-hierarchical-table th,
+.vue-generale-hierarchical-table td {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    white-space: normal;
+    vertical-align: top;
+    padding: 8px 6px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Prévenir la superposition de texte */
+.vue-generale-hierarchical-table .hierarchical-cell {
+    min-width: 0;
+    max-width: none;
+    overflow: hidden;
+}
+
+.vue-generale-hierarchical-table .hierarchical-cell div {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    line-height: 1.3;
+    margin-bottom: 4px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Supprimer le hover sur les barres de progression et owners */
+.vue-generale-hierarchical-table .hierarchical-cell div:hover {
+    /* Pas de changement au hover */
+}
+
+/* Augmenter la hauteur des barres de progression à 10px */
+.vue-generale-hierarchical-table .progress {
+    height: 10px !important;
+}
+
+/* Réduire la largeur de la colonne progression */
+.vue-generale-hierarchical-table th:last-child,
+.vue-generale-hierarchical-table td:last-child {
+    min-width: 100px !important;
+    max-width: 120px !important;
+}
+
+/* Texte en gras pour tout le contenu du tableau */
+.vue-generale-hierarchical-table .text-bold,
+.vue-generale-hierarchical-table .fw-bold,
+.vue-generale-hierarchical-table td,
+.vue-generale-hierarchical-table th {
+    font-weight: bold !important;
+}
+
+/* Responsivité améliorée */
+.vue-generale-table {
+    overflow-x: auto !important;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    width: 100%;
+}
+
+.vue-generale-table::-webkit-scrollbar {
+    height: 16px !important;
+    width: 16px;
+}
+
+.vue-generale-table::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+}
+
+.vue-generale-table::-webkit-scrollbar-thumb {
+    background: #007bff;
+    border-radius: 6px;
+    border: 2px solid #f1f1f1;
+}
+
+.vue-generale-table::-webkit-scrollbar-thumb:hover {
+    background: #0056b3;
+}
+
+/* Forcer le scroll horizontal sur tous les écrans */
+.vue-generale-table {
+    overflow-x: auto !important;
+    overflow-y: auto;
+}
+
+/* Assurer que le tableau peut être scrollé horizontalement */
+.vue-generale-hierarchical-table {
+    min-width: 1200px !important;
+    width: max-content !important;
+}
+
+/* Optimisations supplémentaires pour la responsivité et la superposition */
+@media (max-width: 1200px) {
+    .vue-generale-hierarchical-table {
+        min-width: 1000px !important;
+        width: max-content !important;
+    }
+    
+    .vue-generale-table {
+        overflow-x: auto !important;
+        overflow-y: auto;
+    }
+    
+    .hierarchical-cell div {
+        font-size: 0.9em;
+        line-height: 1.3;
+    }
+    
+    /* Forcer la visibilité du scroll horizontal */
+    .vue-generale-table::-webkit-scrollbar {
+        height: 18px !important;
+        width: 18px;
+    }
+}
+
+@media (max-width: 900px) {
+    .vue-generale-hierarchical-table {
+        min-width: 800px !important;
+        width: max-content !important;
+    }
+    
+    .vue-generale-table {
+        overflow-x: auto !important;
+        overflow-y: auto;
+    }
+    
+    .hierarchical-cell div {
+        font-size: 0.85em;
+        line-height: 1.2;
+    }
+    
+    .hierarchical-cell small {
+        font-size: 0.7em;
+    }
+    
+    /* Scroll horizontal plus visible sur petits écrans */
+    .vue-generale-table::-webkit-scrollbar {
+        height: 20px !important;
+        width: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .vue-generale-hierarchical-table {
+        min-width: 700px !important;
+        width: max-content !important;
+    }
+    
+    .vue-generale-table {
+        overflow-x: auto !important;
+        overflow-y: auto;
+    }
+    
+    .hierarchical-cell div {
+        font-size: 0.8em;
+        line-height: 1.1;
+    }
+    
+    .hierarchical-cell small {
+        font-size: 0.65em;
+    }
+    
+    /* Scroll horizontal très visible sur mobile */
+    .vue-generale-table::-webkit-scrollbar {
+        height: 24px !important;
+        width: 24px;
+    }
+    
+    /* Améliorer la visibilité du scroll sur mobile */
+    .vue-generale-table::-webkit-scrollbar-track {
+        background: #e9ecef;
+        border: 2px solid #dee2e6;
+    }
+    
+    .vue-generale-table::-webkit-scrollbar-thumb {
+        background: #007bff;
+        border: 3px solid #e9ecef;
+        border-radius: 8px;
+    }
+}

@@ -1,0 +1,2057 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "API Power BI - Stratelia",
+        "description": "API optimisée pour l'intégration Power BI du système de pilotage stratégique",
+        "version": "2.0.0"
+    },
+    "paths": {
+        "/api/powerbi/actions": {
+            "get": {
+                "tags": [
+                    "Actions"
+                ],
+                "summary": "Liste des actions",
+                "description": "Retourne la liste de toutes les actions",
+                "operationId": "906c1758917bb3fd8ed35df370eccc3b",
+                "parameters": [
+                    {
+                        "name": "objectif_specifique_id",
+                        "in": "query",
+                        "description": "Filtrer par objectif spécifique",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "owner_id",
+                        "in": "query",
+                        "description": "Filtrer par propriétaire",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Liste des actions",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/Action"
+                                            }
+                                        },
+                                        "metadata": {
+                                            "properties": {
+                                                "total": {
+                                                    "type": "integer",
+                                                    "example": 120
+                                                },
+                                                "generated_at": {
+                                                    "type": "string",
+                                                    "format": "date-time"
+                                                },
+                                                "cache_ttl": {
+                                                    "type": "integer",
+                                                    "example": 300
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "apiKey": []
+                    }
+                ]
+            }
+        },
+        "/api/powerbi/actions/{code}": {
+            "get": {
+                "tags": [
+                    "Actions"
+                ],
+                "summary": "Détails d'une action",
+                "description": "Retourne les détails complets d'une action",
+                "operationId": "8e17b5b0c0403b02d5ebc58b598de2d6",
+                "parameters": [
+                    {
+                        "name": "code",
+                        "in": "path",
+                        "description": "Code de l'action",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "P1.A1"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Détails de l'action",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/Action"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Action non trouvée",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": false
+                                        },
+                                        "error": {
+                                            "type": "string",
+                                            "example": "Action non trouvée"
+                                        },
+                                        "code": {
+                                            "type": "string",
+                                            "example": "ACTION_NOT_FOUND"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "apiKey": []
+                    }
+                ]
+            }
+        },
+        "/api/powerbi/actions/{code}/hierarchy": {
+            "get": {
+                "tags": [
+                    "Actions"
+                ],
+                "summary": "Hiérarchie d'une action",
+                "description": "Retourne la hiérarchie complète d'une action",
+                "operationId": "c0142ea8382d5a085a69cfca12c1deb1",
+                "parameters": [
+                    {
+                        "name": "code",
+                        "in": "path",
+                        "description": "Code de l'action",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "P1.A1"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Hiérarchie de l'action",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "data": {
+                                            "properties": {
+                                                "action": {
+                                                    "$ref": "#/components/schemas/Action"
+                                                },
+                                                "sous_actions": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "$ref": "#/components/schemas/SousAction"
+                                                    }
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "apiKey": []
+                    }
+                ]
+            }
+        },
+        "/api/powerbi/activities": {
+            "get": {
+                "tags": [
+                    "Activités"
+                ],
+                "summary": "Liste des activités",
+                "description": "Retourne la liste de toutes les activités",
+                "operationId": "6c80fb2c7f9f3af283b55575403cf219",
+                "parameters": [
+                    {
+                        "name": "sous_action_id",
+                        "in": "query",
+                        "description": "Filtrer par sous-action",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "owner_id",
+                        "in": "query",
+                        "description": "Filtrer par propriétaire",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "statut",
+                        "in": "query",
+                        "description": "Filtrer par statut",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "en_attente",
+                                "en_cours",
+                                "termine",
+                                "bloque"
+                            ]
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Liste des activités",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/Activity"
+                                            }
+                                        },
+                                        "metadata": {
+                                            "properties": {
+                                                "total": {
+                                                    "type": "integer",
+                                                    "example": 150
+                                                },
+                                                "generated_at": {
+                                                    "type": "string",
+                                                    "format": "date-time"
+                                                },
+                                                "cache_ttl": {
+                                                    "type": "integer",
+                                                    "example": 300
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "apiKey": []
+                    }
+                ]
+            }
+        },
+        "/api/powerbi/activities/{id}": {
+            "get": {
+                "tags": [
+                    "Activités"
+                ],
+                "summary": "Détails d'une activité",
+                "description": "Retourne les détails complets d'une activité",
+                "operationId": "d7add412c73d346729f8add44942849e",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID de l'activité",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Détails de l'activité",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/Activity"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Activité non trouvée",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": false
+                                        },
+                                        "error": {
+                                            "type": "string",
+                                            "example": "Activité non trouvée"
+                                        },
+                                        "code": {
+                                            "type": "string",
+                                            "example": "ACTIVITY_NOT_FOUND"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "apiKey": []
+                    }
+                ]
+            }
+        },
+        "/api/powerbi/health": {
+            "get": {
+                "tags": [
+                    "Santé"
+                ],
+                "summary": "Vérifier la santé de l'API",
+                "description": "Retourne les statistiques de base et vérifie la connectivité",
+                "operationId": "d4c49ddff9ac50e295ef8209cdfe0db3",
+                "responses": {
+                    "200": {
+                        "description": "API en bonne santé",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "status": {
+                                            "type": "string",
+                                            "example": "healthy"
+                                        },
+                                        "data": {
+                                            "properties": {
+                                                "piliers_count": {
+                                                    "type": "integer",
+                                                    "example": 5
+                                                },
+                                                "objectifs_strategiques_count": {
+                                                    "type": "integer",
+                                                    "example": 15
+                                                },
+                                                "objectifs_specifiques_count": {
+                                                    "type": "integer",
+                                                    "example": 45
+                                                },
+                                                "actions_count": {
+                                                    "type": "integer",
+                                                    "example": 120
+                                                },
+                                                "sous_actions_count": {
+                                                    "type": "integer",
+                                                    "example": 300
+                                                },
+                                                "activities_count": {
+                                                    "type": "integer",
+                                                    "example": 150
+                                                },
+                                                "users_count": {
+                                                    "type": "integer",
+                                                    "example": 25
+                                                }
+                                            },
+                                            "type": "object"
+                                        },
+                                        "timestamp": {
+                                            "type": "string",
+                                            "format": "date-time"
+                                        },
+                                        "version": {
+                                            "type": "string",
+                                            "example": "2.0.0"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Non autorisé",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": false
+                                        },
+                                        "error": {
+                                            "type": "string",
+                                            "example": "Clé API invalide"
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "La clé API fournie n'est pas valide"
+                                        },
+                                        "code": {
+                                            "type": "string",
+                                            "example": "INVALID_API_KEY"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "apiKey": []
+                    }
+                ]
+            }
+        },
+        "/api/powerbi/api-keys": {
+            "get": {
+                "tags": [
+                    "Authentification"
+                ],
+                "summary": "Obtenir les clés API disponibles",
+                "description": "Retourne toutes les clés API avec leurs informations",
+                "operationId": "107126ee37dc957ca2e6e36ae6f59da4",
+                "responses": {
+                    "200": {
+                        "description": "Liste des clés API",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "properties": {
+                                                    "key": {
+                                                        "type": "string",
+                                                        "example": "powerbi_dev_2024_[hash_dev]"
+                                                    },
+                                                    "name": {
+                                                        "type": "string",
+                                                        "example": "Development"
+                                                    },
+                                                    "description": {
+                                                        "type": "string",
+                                                        "example": "Environnement de développement"
+                                                    },
+                                                    "permissions": {
+                                                        "type": "array",
+                                                        "items": {
+                                                            "type": "string"
+                                                        },
+                                                        "example": [
+                                                            "read",
+                                                            "write"
+                                                        ]
+                                                    },
+                                                    "expires_at": {
+                                                        "type": "string",
+                                                        "format": "date-time",
+                                                        "example": "2024-02-15T00:00:00Z"
+                                                    }
+                                                },
+                                                "type": "object"
+                                            }
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/powerbi/piliers": {
+            "get": {
+                "tags": [
+                    "Piliers"
+                ],
+                "summary": "Liste des piliers",
+                "description": "Retourne la liste de tous les piliers avec leurs métriques",
+                "operationId": "340dd3e8d0ec28af6438240de88c7013",
+                "parameters": [
+                    {
+                        "name": "owner_id",
+                        "in": "query",
+                        "description": "Filtrer par propriétaire",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "active_only",
+                        "in": "query",
+                        "description": "Éléments actifs uniquement",
+                        "required": false,
+                        "schema": {
+                            "type": "boolean"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Liste des piliers",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/Pilier"
+                                            }
+                                        },
+                                        "metadata": {
+                                            "properties": {
+                                                "total": {
+                                                    "type": "integer",
+                                                    "example": 5
+                                                },
+                                                "generated_at": {
+                                                    "type": "string",
+                                                    "format": "date-time"
+                                                },
+                                                "cache_ttl": {
+                                                    "type": "integer",
+                                                    "example": 300
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "apiKey": []
+                    }
+                ]
+            }
+        },
+        "/api/powerbi/piliers/{code}": {
+            "get": {
+                "tags": [
+                    "Piliers"
+                ],
+                "summary": "Détails d'un pilier",
+                "description": "Retourne les détails complets d'un pilier par son code",
+                "operationId": "e7fc8399b0e057e974c153d87edd815c",
+                "parameters": [
+                    {
+                        "name": "code",
+                        "in": "path",
+                        "description": "Code du pilier",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "P1"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Détails du pilier",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/Pilier"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Pilier non trouvé",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": false
+                                        },
+                                        "error": {
+                                            "type": "string",
+                                            "example": "Pilier non trouvé"
+                                        },
+                                        "code": {
+                                            "type": "string",
+                                            "example": "PILIER_NOT_FOUND"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "apiKey": []
+                    }
+                ]
+            }
+        },
+        "/api/powerbi/piliers/{code}/hierarchy": {
+            "get": {
+                "tags": [
+                    "Piliers"
+                ],
+                "summary": "Hiérarchie d'un pilier",
+                "description": "Retourne la hiérarchie complète d'un pilier (OS → OSP → Actions → Sous-actions)",
+                "operationId": "bba3045a3dc98118638a3e784e93ad82",
+                "parameters": [
+                    {
+                        "name": "code",
+                        "in": "path",
+                        "description": "Code du pilier",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "P1"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Hiérarchie du pilier",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "data": {
+                                            "properties": {
+                                                "pilier": {
+                                                    "$ref": "#/components/schemas/Pilier"
+                                                },
+                                                "objectifs_strategiques": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "$ref": "#/components/schemas/ObjectifStrategique"
+                                                    }
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "apiKey": []
+                    }
+                ]
+            }
+        },
+        "/api/powerbi/objectifs-specifiques": {
+            "get": {
+                "tags": [
+                    "Objectifs Spécifiques"
+                ],
+                "summary": "Liste des objectifs spécifiques",
+                "description": "Retourne la liste de tous les objectifs spécifiques",
+                "operationId": "93ebc13ea20b363e5bf1de6626cf7177",
+                "parameters": [
+                    {
+                        "name": "objectif_strategique_id",
+                        "in": "query",
+                        "description": "Filtrer par objectif stratégique",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "owner_id",
+                        "in": "query",
+                        "description": "Filtrer par propriétaire",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Liste des objectifs spécifiques",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/ObjectifSpecifique"
+                                            }
+                                        },
+                                        "metadata": {
+                                            "properties": {
+                                                "total": {
+                                                    "type": "integer",
+                                                    "example": 45
+                                                },
+                                                "generated_at": {
+                                                    "type": "string",
+                                                    "format": "date-time"
+                                                },
+                                                "cache_ttl": {
+                                                    "type": "integer",
+                                                    "example": 300
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "apiKey": []
+                    }
+                ]
+            }
+        },
+        "/api/powerbi/objectifs-specifiques/{code}": {
+            "get": {
+                "tags": [
+                    "Objectifs Spécifiques"
+                ],
+                "summary": "Détails d'un objectif spécifique",
+                "description": "Retourne les détails complets d'un objectif spécifique",
+                "operationId": "3c45e150f356623945d2e65d2f1eadf1",
+                "parameters": [
+                    {
+                        "name": "code",
+                        "in": "path",
+                        "description": "Code de l'objectif spécifique",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "P1.OSP1"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Détails de l'objectif spécifique",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/ObjectifSpecifique"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Objectif spécifique non trouvé",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": false
+                                        },
+                                        "error": {
+                                            "type": "string",
+                                            "example": "Objectif spécifique non trouvé"
+                                        },
+                                        "code": {
+                                            "type": "string",
+                                            "example": "OBJECTIF_SPECIFIQUE_NOT_FOUND"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "apiKey": []
+                    }
+                ]
+            }
+        },
+        "/api/powerbi/objectifs-specifiques/{code}/hierarchy": {
+            "get": {
+                "tags": [
+                    "Objectifs Spécifiques"
+                ],
+                "summary": "Hiérarchie d'un objectif spécifique",
+                "description": "Retourne la hiérarchie complète d'un objectif spécifique",
+                "operationId": "d915b5c0ea4d6da4957a1d4ec7da991f",
+                "parameters": [
+                    {
+                        "name": "code",
+                        "in": "path",
+                        "description": "Code de l'objectif spécifique",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "P1.OSP1"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Hiérarchie de l'objectif spécifique",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "data": {
+                                            "properties": {
+                                                "objectif_specifique": {
+                                                    "$ref": "#/components/schemas/ObjectifSpecifique"
+                                                },
+                                                "actions": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "$ref": "#/components/schemas/Action"
+                                                    }
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "apiKey": []
+                    }
+                ]
+            }
+        },
+        "/api/powerbi/objectifs-strategiques": {
+            "get": {
+                "tags": [
+                    "Objectifs Stratégiques"
+                ],
+                "summary": "Liste des objectifs stratégiques",
+                "description": "Retourne la liste de tous les objectifs stratégiques",
+                "operationId": "216a74876665e978f8353af3e5345340",
+                "parameters": [
+                    {
+                        "name": "pilier_id",
+                        "in": "query",
+                        "description": "Filtrer par pilier",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "owner_id",
+                        "in": "query",
+                        "description": "Filtrer par propriétaire",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Liste des objectifs stratégiques",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/ObjectifStrategique"
+                                            }
+                                        },
+                                        "metadata": {
+                                            "properties": {
+                                                "total": {
+                                                    "type": "integer",
+                                                    "example": 15
+                                                },
+                                                "generated_at": {
+                                                    "type": "string",
+                                                    "format": "date-time"
+                                                },
+                                                "cache_ttl": {
+                                                    "type": "integer",
+                                                    "example": 300
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "apiKey": []
+                    }
+                ]
+            }
+        },
+        "/api/powerbi/objectifs-strategiques/{code}": {
+            "get": {
+                "tags": [
+                    "Objectifs Stratégiques"
+                ],
+                "summary": "Détails d'un objectif stratégique",
+                "description": "Retourne les détails complets d'un objectif stratégique",
+                "operationId": "cbc53671d5084543a44c1145ce3abc3d",
+                "parameters": [
+                    {
+                        "name": "code",
+                        "in": "path",
+                        "description": "Code de l'objectif stratégique",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "P1.OS1"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Détails de l'objectif stratégique",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/ObjectifStrategique"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Objectif stratégique non trouvé",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": false
+                                        },
+                                        "error": {
+                                            "type": "string",
+                                            "example": "Objectif stratégique non trouvé"
+                                        },
+                                        "code": {
+                                            "type": "string",
+                                            "example": "OBJECTIF_STRATEGIQUE_NOT_FOUND"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "apiKey": []
+                    }
+                ]
+            }
+        },
+        "/api/powerbi/objectifs-strategiques/{code}/hierarchy": {
+            "get": {
+                "tags": [
+                    "Objectifs Stratégiques"
+                ],
+                "summary": "Hiérarchie d'un objectif stratégique",
+                "description": "Retourne la hiérarchie complète d'un objectif stratégique",
+                "operationId": "dcdd028422721b33eee543706cdcdb00",
+                "parameters": [
+                    {
+                        "name": "code",
+                        "in": "path",
+                        "description": "Code de l'objectif stratégique",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "P1.OS1"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Hiérarchie de l'objectif stratégique",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "data": {
+                                            "properties": {
+                                                "objectif_strategique": {
+                                                    "$ref": "#/components/schemas/ObjectifStrategique"
+                                                },
+                                                "objectifs_specifiques": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "$ref": "#/components/schemas/ObjectifSpecifique"
+                                                    }
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "apiKey": []
+                    }
+                ]
+            }
+        },
+        "/api/powerbi/sous-actions": {
+            "get": {
+                "tags": [
+                    "Sous-actions"
+                ],
+                "summary": "Liste des sous-actions",
+                "description": "Retourne la liste de toutes les sous-actions",
+                "operationId": "35ae36333a46e68247fe268c233849ff",
+                "parameters": [
+                    {
+                        "name": "action_id",
+                        "in": "query",
+                        "description": "Filtrer par action",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "owner_id",
+                        "in": "query",
+                        "description": "Filtrer par propriétaire",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "statut",
+                        "in": "query",
+                        "description": "Filtrer par statut",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "en_cours",
+                                "termine",
+                                "en_retard"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "en_retard",
+                        "in": "query",
+                        "description": "Éléments en retard uniquement",
+                        "required": false,
+                        "schema": {
+                            "type": "boolean"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Liste des sous-actions",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/SousAction"
+                                            }
+                                        },
+                                        "metadata": {
+                                            "properties": {
+                                                "total": {
+                                                    "type": "integer",
+                                                    "example": 300
+                                                },
+                                                "generated_at": {
+                                                    "type": "string",
+                                                    "format": "date-time"
+                                                },
+                                                "cache_ttl": {
+                                                    "type": "integer",
+                                                    "example": 300
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "apiKey": []
+                    }
+                ]
+            }
+        },
+        "/api/powerbi/sous-actions/{code}": {
+            "get": {
+                "tags": [
+                    "Sous-actions"
+                ],
+                "summary": "Détails d'une sous-action",
+                "description": "Retourne les détails complets d'une sous-action",
+                "operationId": "8dbf6f75ebf3964ddbf1a70adf7c680b",
+                "parameters": [
+                    {
+                        "name": "code",
+                        "in": "path",
+                        "description": "Code de la sous-action",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "P1.SA1"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Détails de la sous-action",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/SousAction"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Sous-action non trouvée",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": false
+                                        },
+                                        "error": {
+                                            "type": "string",
+                                            "example": "Sous-action non trouvée"
+                                        },
+                                        "code": {
+                                            "type": "string",
+                                            "example": "SOUS_ACTION_NOT_FOUND"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "apiKey": []
+                    }
+                ]
+            }
+        },
+        "/api/powerbi/sous-actions/{code}/hierarchy": {
+            "get": {
+                "tags": [
+                    "Sous-actions"
+                ],
+                "summary": "Hiérarchie d'une sous-action",
+                "description": "Retourne la hiérarchie complète d'une sous-action",
+                "operationId": "747658c94eeb0d55b2b75f2c1713baed",
+                "parameters": [
+                    {
+                        "name": "code",
+                        "in": "path",
+                        "description": "Code de la sous-action",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "P1.SA1"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Hiérarchie de la sous-action",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "data": {
+                                            "properties": {
+                                                "sous_action": {
+                                                    "$ref": "#/components/schemas/SousAction"
+                                                },
+                                                "activities": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "$ref": "#/components/schemas/Activity"
+                                                    }
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "apiKey": []
+                    }
+                ]
+            }
+        },
+        "/api/powerbi/sous-actions/{code}/activities": {
+            "get": {
+                "tags": [
+                    "Sous-actions"
+                ],
+                "summary": "Activités d'une sous-action",
+                "description": "Retourne les activités d'une sous-action de type 'projet'",
+                "operationId": "a4535065574a2dce44e11c2c6b701938",
+                "parameters": [
+                    {
+                        "name": "code",
+                        "in": "path",
+                        "description": "Code de la sous-action",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "P1.SA1"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Activités de la sous-action",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/Activity"
+                                            }
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "apiKey": []
+                    }
+                ]
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "Pilier": {
+                "title": "Pilier",
+                "description": "Structure d'un pilier",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "code": {
+                        "type": "string",
+                        "example": "P1"
+                    },
+                    "libelle": {
+                        "type": "string",
+                        "example": "LA CROISSANCE"
+                    },
+                    "description": {
+                        "type": "string",
+                        "example": "Description du pilier"
+                    },
+                    "taux_avancement": {
+                        "type": "number",
+                        "format": "float",
+                        "example": 11.5
+                    },
+                    "date_debut": {
+                        "type": "string",
+                        "format": "date",
+                        "example": "2024-01-01"
+                    },
+                    "date_fin": {
+                        "type": "string",
+                        "format": "date",
+                        "example": "2024-12-31"
+                    },
+                    "owner_id": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "owner_name": {
+                        "type": "string",
+                        "example": "John Doe"
+                    },
+                    "objectifs_strategiques_count": {
+                        "type": "integer",
+                        "example": 3
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "updated_at": {
+                        "type": "string",
+                        "format": "date-time"
+                    }
+                },
+                "type": "object"
+            },
+            "ObjectifStrategique": {
+                "title": "Objectif Stratégique",
+                "description": "Structure d'un objectif stratégique",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "code": {
+                        "type": "string",
+                        "example": "OS1"
+                    },
+                    "libelle": {
+                        "type": "string",
+                        "example": "Nom de l'objectif stratégique"
+                    },
+                    "description": {
+                        "type": "string",
+                        "example": "Description de l'objectif stratégique"
+                    },
+                    "taux_avancement": {
+                        "type": "number",
+                        "format": "float",
+                        "example": 25.5
+                    },
+                    "pilier_id": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "pilier_code": {
+                        "type": "string",
+                        "example": "P1"
+                    },
+                    "pilier_libelle": {
+                        "type": "string",
+                        "example": "LA CROISSANCE"
+                    },
+                    "owner_id": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "owner_name": {
+                        "type": "string",
+                        "example": "Jane Doe"
+                    },
+                    "objectifs_specifiques_count": {
+                        "type": "integer",
+                        "example": 5
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "updated_at": {
+                        "type": "string",
+                        "format": "date-time"
+                    }
+                },
+                "type": "object"
+            },
+            "ObjectifSpecifique": {
+                "title": "Objectif Spécifique",
+                "description": "Structure d'un objectif spécifique",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "code": {
+                        "type": "string",
+                        "example": "OSP1"
+                    },
+                    "libelle": {
+                        "type": "string",
+                        "example": "Nom de l'objectif spécifique"
+                    },
+                    "description": {
+                        "type": "string",
+                        "example": "Description de l'objectif spécifique"
+                    },
+                    "taux_avancement": {
+                        "type": "number",
+                        "format": "float",
+                        "example": 45
+                    },
+                    "objectif_strategique_id": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "objectif_strategique_code": {
+                        "type": "string",
+                        "example": "OS1"
+                    },
+                    "objectif_strategique_libelle": {
+                        "type": "string",
+                        "example": "Nom de l'objectif stratégique"
+                    },
+                    "pilier_id": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "pilier_code": {
+                        "type": "string",
+                        "example": "P1"
+                    },
+                    "pilier_libelle": {
+                        "type": "string",
+                        "example": "LA CROISSANCE"
+                    },
+                    "owner_id": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "owner_name": {
+                        "type": "string",
+                        "example": "John Doe"
+                    },
+                    "actions_count": {
+                        "type": "integer",
+                        "example": 8
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "updated_at": {
+                        "type": "string",
+                        "format": "date-time"
+                    }
+                },
+                "type": "object"
+            },
+            "Action": {
+                "title": "Action",
+                "description": "Structure d'une action",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "code": {
+                        "type": "string",
+                        "example": "A1"
+                    },
+                    "libelle": {
+                        "type": "string",
+                        "example": "Nom de l'action"
+                    },
+                    "description": {
+                        "type": "string",
+                        "example": "Description de l'action"
+                    },
+                    "taux_avancement": {
+                        "type": "number",
+                        "format": "float",
+                        "example": 60
+                    },
+                    "objectif_specifique_id": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "objectif_specifique_code": {
+                        "type": "string",
+                        "example": "OSP1"
+                    },
+                    "objectif_specifique_libelle": {
+                        "type": "string",
+                        "example": "Nom de l'objectif spécifique"
+                    },
+                    "objectif_strategique_id": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "objectif_strategique_code": {
+                        "type": "string",
+                        "example": "OS1"
+                    },
+                    "objectif_strategique_libelle": {
+                        "type": "string",
+                        "example": "Nom de l'objectif stratégique"
+                    },
+                    "pilier_id": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "pilier_code": {
+                        "type": "string",
+                        "example": "P1"
+                    },
+                    "pilier_libelle": {
+                        "type": "string",
+                        "example": "LA CROISSANCE"
+                    },
+                    "owner_id": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "owner_name": {
+                        "type": "string",
+                        "example": "Jane Doe"
+                    },
+                    "sous_actions_count": {
+                        "type": "integer",
+                        "example": 12
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "updated_at": {
+                        "type": "string",
+                        "format": "date-time"
+                    }
+                },
+                "type": "object"
+            },
+            "SousAction": {
+                "title": "Sous-action",
+                "description": "Structure d'une sous-action",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "code": {
+                        "type": "string",
+                        "example": "SA1"
+                    },
+                    "libelle": {
+                        "type": "string",
+                        "example": "Nom de la sous-action"
+                    },
+                    "description": {
+                        "type": "string",
+                        "example": "Description de la sous-action"
+                    },
+                    "type": {
+                        "type": "string",
+                        "enum": [
+                            "normal",
+                            "projet"
+                        ],
+                        "example": "projet"
+                    },
+                    "taux_avancement": {
+                        "type": "number",
+                        "format": "float",
+                        "example": 75
+                    },
+                    "statut": {
+                        "type": "string",
+                        "enum": [
+                            "en_cours",
+                            "termine",
+                            "en_retard"
+                        ],
+                        "example": "en_cours"
+                    },
+                    "date_debut": {
+                        "type": "string",
+                        "format": "date",
+                        "example": "2024-01-01"
+                    },
+                    "date_fin": {
+                        "type": "string",
+                        "format": "date",
+                        "example": "2024-06-30"
+                    },
+                    "action_id": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "action_code": {
+                        "type": "string",
+                        "example": "A1"
+                    },
+                    "action_libelle": {
+                        "type": "string",
+                        "example": "Nom de l'action"
+                    },
+                    "objectif_specifique_id": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "objectif_specifique_code": {
+                        "type": "string",
+                        "example": "OSP1"
+                    },
+                    "objectif_specifique_libelle": {
+                        "type": "string",
+                        "example": "Nom de l'objectif spécifique"
+                    },
+                    "objectif_strategique_id": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "objectif_strategique_code": {
+                        "type": "string",
+                        "example": "OS1"
+                    },
+                    "objectif_strategique_libelle": {
+                        "type": "string",
+                        "example": "Nom de l'objectif stratégique"
+                    },
+                    "pilier_id": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "pilier_code": {
+                        "type": "string",
+                        "example": "P1"
+                    },
+                    "pilier_libelle": {
+                        "type": "string",
+                        "example": "LA CROISSANCE"
+                    },
+                    "owner_id": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "owner_name": {
+                        "type": "string",
+                        "example": "John Doe"
+                    },
+                    "activities_count": {
+                        "type": "integer",
+                        "example": 5
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "updated_at": {
+                        "type": "string",
+                        "format": "date-time"
+                    }
+                },
+                "type": "object"
+            },
+            "Activity": {
+                "title": "Activité",
+                "description": "Structure d'une activité",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "titre": {
+                        "type": "string",
+                        "example": "Titre de l'activité"
+                    },
+                    "description": {
+                        "type": "string",
+                        "example": "Description de l'activité"
+                    },
+                    "taux_avancement": {
+                        "type": "number",
+                        "format": "float",
+                        "example": 60
+                    },
+                    "statut": {
+                        "type": "string",
+                        "enum": [
+                            "en_attente",
+                            "en_cours",
+                            "termine",
+                            "bloque"
+                        ],
+                        "example": "en_cours"
+                    },
+                    "date_debut": {
+                        "type": "string",
+                        "format": "date",
+                        "example": "2024-01-01"
+                    },
+                    "date_fin": {
+                        "type": "string",
+                        "format": "date",
+                        "example": "2024-03-31"
+                    },
+                    "owner_id": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "owner_name": {
+                        "type": "string",
+                        "example": "John Doe"
+                    },
+                    "sous_action_id": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "sous_action_code": {
+                        "type": "string",
+                        "example": "SA1"
+                    },
+                    "sous_action_libelle": {
+                        "type": "string",
+                        "example": "Nom de la sous-action"
+                    },
+                    "action_id": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "action_code": {
+                        "type": "string",
+                        "example": "A1"
+                    },
+                    "action_libelle": {
+                        "type": "string",
+                        "example": "Nom de l'action"
+                    },
+                    "objectif_specifique_id": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "objectif_specifique_code": {
+                        "type": "string",
+                        "example": "OSP1"
+                    },
+                    "objectif_specifique_libelle": {
+                        "type": "string",
+                        "example": "Nom de l'objectif spécifique"
+                    },
+                    "objectif_strategique_id": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "objectif_strategique_code": {
+                        "type": "string",
+                        "example": "OS1"
+                    },
+                    "objectif_strategique_libelle": {
+                        "type": "string",
+                        "example": "Nom de l'objectif stratégique"
+                    },
+                    "pilier_id": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "pilier_code": {
+                        "type": "string",
+                        "example": "P1"
+                    },
+                    "pilier_libelle": {
+                        "type": "string",
+                        "example": "LA CROISSANCE"
+                    },
+                    "tags": {
+                        "type": "string",
+                        "example": "tag1,tag2,tag3"
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "updated_at": {
+                        "type": "string",
+                        "format": "date-time"
+                    }
+                },
+                "type": "object"
+            },
+            "ApiKey": {
+                "title": "Clé API",
+                "description": "Structure d'une clé API",
+                "properties": {
+                    "key": {
+                        "type": "string",
+                        "example": "powerbi_dev_2024_abc12345"
+                    },
+                    "name": {
+                        "type": "string",
+                        "example": "Development"
+                    },
+                    "description": {
+                        "type": "string",
+                        "example": "Environnement de développement"
+                    },
+                    "permissions": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "example": [
+                            "read",
+                            "write"
+                        ]
+                    },
+                    "expires_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "example": "2024-02-15T00:00:00Z"
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "securitySchemes": {
+            "apiKey": {
+                "type": "apiKey",
+                "description": "Clé API pour l'authentification Power BI",
+                "name": "X-API-Key",
+                "in": "header"
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Actions",
+            "description": "Endpoints pour les actions"
+        },
+        {
+            "name": "Activités",
+            "description": "Endpoints pour les activités"
+        },
+        {
+            "name": "Objectifs Spécifiques",
+            "description": "Endpoints pour les objectifs spécifiques"
+        },
+        {
+            "name": "Objectifs Stratégiques",
+            "description": "Endpoints pour les objectifs stratégiques"
+        },
+        {
+            "name": "Sous-actions",
+            "description": "Endpoints pour les sous-actions"
+        },
+        {
+            "name": "Santé",
+            "description": "Santé"
+        },
+        {
+            "name": "Authentification",
+            "description": "Authentification"
+        },
+        {
+            "name": "Piliers",
+            "description": "Piliers"
+        }
+    ],
+    "security": [
+        {
+            "apiKey": []
+        }
+    ]
+}
